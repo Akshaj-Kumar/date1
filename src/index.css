@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Soft romantic background & card surfaces */
+.romantic-outer-bg {
+  background: radial-gradient(circle at 50% 25%, #f9d5e0 0%, #f1b3c4 52%, #e69fb3 100%);
+}
+
+.romantic-card-bg {
+  background: linear-gradient(170deg, #f9d7e2 0%, #f3bfd0 45%, #eca8bc 100%);
+  box-shadow:
+    0 28px 65px -16px rgba(130, 42, 71, 0.36),
+    0 8px 24px -8px rgba(130, 42, 71, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+/* Subtle dot/linen paper feel on envelope & ticket */
+.paper-surface {
+  background-color: #fbf6f0;
+  background-image: radial-gradient(rgba(180, 140, 145, 0.08) 1px, transparent 0);
+  background-size: 14px 14px;
+}
+
+/* Glittery pink scratch foil base */
+.scratch-foil-bg {
+  background: linear-gradient(135deg, #f06790 0%, #e04b77 48%, #d43866 100%);
+}
+
+/* Shimmer sweep on primary CTA */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerSweep 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Ticket semi-circular side notches */
+.ticket-notches {
+  position: relative;
+}
+
+/* Hide scrollbars for drum wheel time picker */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Floating ambient hearts */
+@keyframes floatUpHeart {
+  0% {
+    transform: translateY(20px) scale(0.8) rotate(-6deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-160px) scale(1.1) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-heart {
+  animation: floatUpHeart var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Gentle cat breathing */
+@keyframes catBob {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.012);
+  }
+}
+
+.animate-cat-bob {
+  animation: catBob 3.2s ease-in-out infinite;
+}
+
+/* Tail wag */
+@keyframes tailWag {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+.animate-tail-wag {
+  transform-origin: 185px 170px;
+  animation: tailWag 2.2s ease-in-out infinite;
+}
+
+/* Blink animation for cat eyes */
+@keyframes catBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+.animate-cat-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: catBlink 4.2s ease-in-out infinite;
+}
